@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="title" content="ZeSTA: Zero-Shot TTS Augmentation with Domain-Conditioned Training">
+  <meta name="description" content="ZeSTA improves low-resource personalized speech synthesis by combining zero-shot TTS augmentation, domain-conditioned training, and real-data oversampling.">
+  <meta name="keywords" content="ZeSTA, text to speech, TTS, zero-shot TTS, speech synthesis, data augmentation, personalized TTS, low-resource adaptation">
+  <meta name="author" content="Youngwon Choi, Jinwoo Oh, Hwayeon Kim, Hyeonyu Kim">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="ZeSTA Project Page">
+  <meta property="og:title" content="ZeSTA: Zero-Shot TTS Augmentation with Domain-Conditioned Training">
+  <meta property="og:description" content="A simple domain-conditioned framework for data-efficient personalized speech synthesis with zero-shot TTS augmentation.">
+  <meta property="og:url" content="https://zeroone-universe.github.io/zesta/">
+  <meta property="og:image" content="https://zeroone-universe.github.io/zesta/static/images/zesta/zesta_overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ZeSTA: Zero-Shot TTS Augmentation with Domain-Conditioned Training">
+  <meta name="twitter:description" content="Data-efficient personalized TTS with ZS-TTS augmentation, domain conditioning, and real-data oversampling.">
+  <meta name="twitter:image" content="https://zeroone-universe.github.io/zesta/static/images/zesta/zesta_overview.png">
+  <meta name="citation_title" content="ZeSTA: Zero-Shot TTS Augmentation with Domain-Conditioned Training for Data-Efficient Personalized Speech Synthesis">
+  <meta name="citation_author" content="Choi, Youngwon">
+  <meta name="citation_author" content="Oh, Jinwoo">
+  <meta name="citation_author" content="Kim, Hwayeon">
+  <meta name="citation_author" content="Kim, Hyeonyu">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2603.04219">
+  <meta name="citation_doi" content="10.48550/arXiv.2603.04219">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2603.04219">
+  <title>ZeSTA | Academic Project Page</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+  <main>
+    <section class="hero project-hero">
+      <div class="hero-body">
+        <div class="container is-max-widescreen">
+          <div class="hero-copy">
+            <p class="eyebrow">Interspeech 2026</p>
+            <h1 class="title publication-title">ZeSTA: Zero-Shot TTS Augmentation with Domain-Conditioned Training for Data-Efficient Personalized Speech Synthesis</h1>
+            <div class="publication-authors">
+              <span class="author-block">Youngwon Choi<sup>1</sup></span>
+              <span class="author-block">Jinwoo Oh<sup>2</sup></span>
+              <span class="author-block">Hwayeon Kim<sup>1</sup></span>
+              <span class="author-block">Hyeonyu Kim<sup>1</sup></span>
+            </div>
+            <p class="affiliations"><sup>1</sup>Maum AI Inc., Republic of Korea &nbsp; <sup>2</sup>Humelo Inc., Republic of Korea</p>
+            <p class="hero-summary">ZeSTA adapts lightweight personalized TTS models with only a small amount of real target-speaker speech by adding zero-shot synthetic speech, explicitly conditioning the model on speech domain, and oversampling scarce real recordings.</p>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2603.04219" target="_blank" class="button is-dark">
+                <span>arXiv</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container is-max-desktop">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content publication-body">
+          <p>We investigate the use of zero-shot text-to-speech (ZS-TTS) as a data augmentation source for low-resource personalized speech synthesis. While synthetic augmentation can provide linguistically rich and phonetically diverse speech, naively mixing large amounts of synthetic speech with limited real recordings often leads to speaker similarity degradation during fine-tuning.</p>
+          <p>To address this issue, we propose ZeSTA, a simple domain-conditioned training framework that distinguishes real and synthetic speech via a lightweight domain embedding, combined with real-data oversampling to stabilize adaptation under extremely limited target data, without modifying the base architecture. Experiments on LibriTTS and an in-house dataset with two ZS-TTS sources demonstrate that our approach improves speaker similarity over naive synthetic augmentation while preserving intelligibility and perceptual quality.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container is-max-widescreen">
+        <h2 class="title is-3">Method</h2>
+        <div class="method-grid">
+          <article class="method-card">
+            <span class="method-index">01</span>
+            <h3>Zero-Shot Augmentation</h3>
+            <p>ZS-TTS models synthesize the remaining target-speaker transcripts from a small reference set, supplying broad linguistic coverage for low-resource adaptation.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-index">02</span>
+            <h3>Domain Conditioning</h3>
+            <p>A lightweight domain embedding marks each sample as real or synthetic, allowing the model to retain linguistic benefits while controlling synthetic-domain acoustic bias.</p>
+          </article>
+          <article class="method-card">
+            <span class="method-index">03</span>
+            <h3>Real Oversampling</h3>
+            <p>Scarce real recordings are repeated during fine-tuning, reinforcing target-speaker identity without changing the target TTS architecture or inference procedure.</p>
+          </article>
+        </div>
+        <figure class="method-figure">
+          <img src="static/images/zesta/zesta_overview.png" alt="ZeSTA training and inference framework">
+          <figcaption>ZeSTA framework: training pipeline (a) and inference pipeline (b).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-muted">
+      <div class="container is-max-widescreen">
+        <h2 class="title is-3">Audio Samples</h2>
+        <p class="section-intro">Audio samples compare the reference recording, Real 10% fine-tuning, naive synthetic augmentation baseline, and the proposed ZeSTA setting with domain conditioning and real-data oversampling.</p>
+        <div class="audio-table-wrap">
+          <table class="audio-table">
+            <thead>
+              <tr>
+                <th>Source ZS-TTS</th>
+                <th>Reference</th>
+                <th>Real 10%</th>
+                <th>Baseline<br><span>DC X, OS X</span></th>
+                <th>Proposed<br><span>DC O, OS O</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fish-Speech</td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/fs/libri_a/reference.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/fs/libri_a/real10.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/fs/libri_a/baseline.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/fs/libri_a/proposed.wav"></audio></td>
+              </tr>
+              <tr>
+                <td>Fish-Speech</td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/fs/libri_b/reference.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/fs/libri_b/real10.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/fs/libri_b/baseline.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/fs/libri_b/proposed.wav"></audio></td>
+              </tr>
+              <tr>
+                <td>CosyVoice 2</td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/cv2/libri_a/reference.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/cv2/libri_a/real10.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/cv2/libri_a/baseline.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/cv2/libri_a/proposed.wav"></audio></td>
+              </tr>
+              <tr>
+                <td>CosyVoice 2</td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/cv2/libri_b/reference.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/cv2/libri_b/real10.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/cv2/libri_b/baseline.wav"></audio></td>
+                <td><audio controls preload="none" src="static/audio/zesta/src/cv2/libri_b/proposed.wav"></audio></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="BibTeX">
+      <div class="container is-max-desktop content">
+        <div class="bibtex-header">
+          <h2 class="title is-3">BibTeX</h2>
+          <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+            <span class="copy-text">Copy</span>
+          </button>
+        </div>
+        <pre id="bibtex-code"><code>@misc{choi2026zesta,
+  title={ZeSTA: Zero-Shot TTS Augmentation with Domain-Conditioned Training for Data-Efficient Personalized Speech Synthesis},
+  author={Choi, Youngwon and Oh, Jinwoo and Kim, Hwayeon and Kim, Hyeonyu},
+  year={2026},
+  eprint={2603.04219},
+  archivePrefix={arXiv},
+  primaryClass={cs.SD},
+  doi={10.48550/arXiv.2603.04219},
+  url={https://arxiv.org/abs/2603.04219}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container is-max-desktop">
+      <p>This page was built from the Academic Project Page template and adapted for ZeSTA.</p>
+    </div>
+  </footer>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <span>↑</span>
+  </button>
+
+  <script defer src="static/js/index.js"></script>
+</body>
+</html>
